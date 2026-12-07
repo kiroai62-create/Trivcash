@@ -1,0 +1,96 @@
+name: Bootstrap skeletons
+
+# One-off, manually triggered workflow. It generates the framework skeletons
+# (Laravel + Flutter) with the real package managers, commits lock files to
+# main, and publishes a dependency cache branch used for offline development.
+on:
+  workflow_dispatch:
+    inputs:
+      cache_only:
+        description: "Only refresh the dependency cache branch"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  bootstrap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.4"
+          extensions: mbstring, intl, bcmath, pdo_sqlite, pdo_pgsql, sodium
+          tools: composer:v2
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+
+      - name: Versions
+        run: |
+          php -v; composer -V; node -v; npm -v; flutter --version
+
+      - name: Create Laravel skeleton
+        if: ${{ !inputs.cache_only }}
+        run: |
+          if [ ! -f backend/artisan ]; then
+            composer create-project laravel/laravel /tmp/laravel "^13.0" --no-interaction --prefer-dist
+            mkdir -p backend
+            rsync -a --exclude vendor --exclude node_modules --exclude .env --exclude database/database.sqlite /tmp/laravel/ backend/
+          fi
+          cd backend
+          composer install --no-interaction --prefer-dist
+          composer require --no-interaction laravel/sanctum pragmarx/google2fa bacon/bacon-qr-code
+          npm install
+          npm install --save-dev @playwright/test
+
+      - name: Create Flutter skeleton
+        if: ${{ !inputs.cache_only }}
+        run: |
+          if [ ! -f mobile/pubspec.yaml ]; then
+            flutter create --org com.trivcash --project-name trivcash --platforms android,ios --empty mobile
+          fi
+          cd mobile
+          flutter pub add flutter_riverpod go_router dio flutter_secure_storage intl
+          flutter pub add --dev mocktail
+          flutter pub get
+
+      - name: Commit skeletons
+        if: ${{ !inputs.cache_only }}
+        run: |
+          git config user.name "trivcash-bootstrap"
+          git config user.email "actions@users.noreply.github.com"
+          git add backend mobile
+          git commit -m "chore: generate Laravel 13 and Flutter skeletons with lock files" || echo "nothing to commit"
+          git push origin HEAD:main
+
+      - name: Install deps for cache
+        run: |
+          cd backend && composer install --no-interaction --prefer-dist && npm ci
+
+      - name: Publish dependency cache branch
+        run: |
+          set -e
+          rm -rf /tmp/cache && mkdir -p /tmp/cache
+          cp -a backend/vendor /tmp/cache/vendor
+          cp -a backend/node_modules /tmp/cache/node_modules
+          find /tmp/cache -name ".git" -type d -prune -exec rm -rf {} +
+          find /tmp/cache -type f -size +90M -print -delete
+          cd /tmp/cache
+          git init -q -b deps-cache
+          git config user.name "trivcash-bootstrap"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A -f
+          git commit -q -m "dependency cache (not source; safe to delete)"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" deps-cache:deps-cache
