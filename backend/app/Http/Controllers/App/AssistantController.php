@@ -4,6 +4,7 @@ namespace App\Http\Controllers\App;
 
 use App\Http\Controllers\Controller;
 use App\Integrations\IntegrationUnavailable;
+use App\Models\AssistantUsage;
 use App\Services\Assistant\AssistantService;
 use App\Services\Billing\EntitlementService;
 use Illuminate\Http\Request;
@@ -25,7 +26,7 @@ class AssistantController extends Controller
     {
         $user = $request->user();
         $data = $request->validate(['question' => ['required', 'string', 'min:3', 'max:'.AssistantService::MAX_QUESTION_CHARS]]);
-        $entitlements->ensureWithinLimit($user, 'assistant.daily', \App\Models\AssistantUsage::where('user_id', $user->id)->where('created_at', '>=', now()->startOfDay())->count());
+        $entitlements->ensureWithinLimit($user, 'assistant.daily', AssistantUsage::where('user_id', $user->id)->where('created_at', '>=', now()->startOfDay())->count());
 
         try {
             $answer = $assistant->ask($user, $data['question']);

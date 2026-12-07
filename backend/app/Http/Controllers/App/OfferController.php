@@ -4,6 +4,7 @@ namespace App\Http\Controllers\App;
 
 use App\Domain\Support\Money;
 use App\Http\Controllers\Controller;
+use App\Models\CardProduct;
 use App\Models\Merchant;
 use App\Models\Offer;
 use App\Services\Billing\EntitlementService;
@@ -24,7 +25,7 @@ class OfferController extends Controller
         ]);
         $user = $request->user();
         $productIds = $user->cards()->pluck('card_product_id');
-        $issuerIds = \App\Models\CardProduct::whereIn('id', $productIds)->pluck('issuer_id');
+        $issuerIds = CardProduct::whereIn('id', $productIds)->pluck('issuer_id');
 
         $offers = Offer::live()
             ->with(['merchant', 'cardProducts:id,name', 'issuers:id,name', 'networks:id,name', 'giftCard'])
@@ -100,7 +101,9 @@ class OfferController extends Controller
             'max_benefit_paise' => $money($data['max_benefit'] ?? null, 'max_benefit'),
             'min_spend_paise' => $money($data['min_spend'] ?? null, 'min_spend') ?? 0,
             'ends_on' => $data['ends_on'] ?? null,
-            'stackable_with_rewards' => match ($data['stackable_with_rewards'] ?? 'unknown') { 'yes' => true, 'no' => false, default => null },
+            'stackable_with_rewards' => match ($data['stackable_with_rewards'] ?? 'unknown') {
+                'yes' => true, 'no' => false, default => null
+            },
         ]);
 
         return back()->with('success', 'Offer saved. It is only visible to you and is labelled as unverified in comparisons.');

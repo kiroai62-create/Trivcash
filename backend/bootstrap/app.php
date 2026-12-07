@@ -3,7 +3,9 @@
 use App\Http\Middleware\AdminAuthenticate;
 use App\Http\Middleware\AdminPermission;
 use App\Http\Middleware\AdminReauthenticate;
+use App\Http\Middleware\AdminReauthForResource;
 use App\Http\Middleware\EnsureUserIsActive;
+use App\Http\Middleware\ForceJsonResponse;
 use App\Http\Middleware\SecurityHeaders;
 use App\Integrations\IntegrationUnavailable;
 use Illuminate\Auth\Access\AuthorizationException;
@@ -42,12 +44,12 @@ return Application::configure(basePath: dirname(__DIR__))
         }
         $middleware->append(SecurityHeaders::class);
         $middleware->web(append: [EnsureUserIsActive::class]);
-        $middleware->api(prepend: [\App\Http\Middleware\ForceJsonResponse::class], append: [EnsureUserIsActive::class]);
+        $middleware->api(prepend: [ForceJsonResponse::class], append: [EnsureUserIsActive::class]);
         $middleware->alias([
             'admin.auth' => AdminAuthenticate::class,
             'admin.can' => AdminPermission::class,
             'admin.reauth' => AdminReauthenticate::class,
-            'admin.reauth.for-resource' => \App\Http\Middleware\AdminReauthForResource::class,
+            'admin.reauth.for-resource' => AdminReauthForResource::class,
         ]);
         $middleware->redirectGuestsTo(fn (Request $r) => $r->is(config('trivcash.admin.path', 'admin').'/*') ? route('admin.login') : route('login'));
         $middleware->redirectUsersTo(fn (Request $r) => $r->is(config('trivcash.admin.path', 'admin').'/*') ? route('admin.dashboard') : route('app.dashboard'));

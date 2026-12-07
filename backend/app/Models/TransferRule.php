@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Domain\Travel\TransferRuleData;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -28,9 +29,9 @@ class TransferRule extends Model
         return $this->belongsTo(RewardProgramme::class, 'to_programme_id');
     }
 
-    public function toData(): \App\Domain\Travel\TransferRuleData
+    public function toData(): TransferRuleData
     {
-        return new \App\Domain\Travel\TransferRuleData(
+        return new TransferRuleData(
             id: $this->id,
             fromProgramme: $this->fromProgramme->name,
             toProgramme: $this->toProgramme->name,

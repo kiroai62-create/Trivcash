@@ -10,7 +10,6 @@ use App\Notifications\SupportTicketUpdated;
 use App\Services\Audit\AuditLogger;
 use App\Services\Security\SensitiveDataDetector;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 

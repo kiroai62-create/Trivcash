@@ -2,11 +2,13 @@
 
 namespace App\Notifications;
 
+use App\Models\Subscription;
+
 class SubscriptionChanged extends BaseNotification
 {
     protected ?string $preference = 'billing';
 
-    public function __construct(public App\Models\Subscription $subscription) {}
+    public function __construct(public Subscription $subscription) {}
 
     public function title(): string
     {

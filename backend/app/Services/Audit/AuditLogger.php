@@ -5,6 +5,7 @@ namespace App\Services\Audit;
 use App\Models\Admin;
 use App\Models\AuditLog;
 use App\Models\User;
+use App\Services\Security\SensitiveDataDetector;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 
@@ -51,7 +52,7 @@ class AuditLogger
             if (is_array($value)) {
                 $out[$key] = $depth > 4 ? '[truncated]' : self::redact($value, $depth + 1);
             } elseif (is_string($value)) {
-                $value = \App\Services\Security\SensitiveDataDetector::mask($value);
+                $value = SensitiveDataDetector::mask($value);
                 $out[$key] = mb_strlen($value) > 500 ? mb_substr($value, 0, 500).'…' : $value;
             } else {
                 $out[$key] = $value;

@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Integrations\IntegrationRegistry;
 use App\Models\CardNetwork;
 use App\Models\Faq;
 use App\Models\FeatureFlag;
@@ -54,7 +55,7 @@ class PlatformSeeder extends Seeder
             FeatureFlag::firstOrCreate(['key' => $key], ['enabled' => $key === 'public_calculator', 'description' => $description]);
         }
 
-        foreach (array_keys(app(\App\Integrations\IntegrationRegistry::class)->definitions()) as $key) {
+        foreach (array_keys(app(IntegrationRegistry::class)->definitions()) as $key) {
             IntegrationSetting::firstOrCreate(['key' => $key], ['enabled' => false]);
         }
 

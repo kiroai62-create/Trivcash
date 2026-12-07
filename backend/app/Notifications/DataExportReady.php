@@ -2,9 +2,11 @@
 
 namespace App\Notifications;
 
+use App\Models\DataExportRequest;
+
 class DataExportReady extends BaseNotification
 {
-    public function __construct(public App\Models\DataExportRequest $export) {}
+    public function __construct(public DataExportRequest $export) {}
 
     public function title(): string
     {

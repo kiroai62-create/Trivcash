@@ -2,7 +2,9 @@
 
 namespace Tests\Feature;
 
+use App\Models\CardProductPlacement;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 class PublicSiteTest extends TestCase
@@ -16,7 +18,7 @@ class PublicSiteTest extends TestCase
     }
 
     /** @dataProvider pages */
-    #[\PHPUnit\Framework\Attributes\DataProvider('pages')]
+    #[DataProvider('pages')]
     public function test_public_pages_render(string $path): void
     {
         $this->seedPlatform();
@@ -74,7 +76,7 @@ class PublicSiteTest extends TestCase
     {
         $a = $this->productWithRule([], ['name' => 'Alpha Card', 'slug' => 'alpha']);
         $z = $this->productWithRule([], ['name' => 'Zulu Card', 'slug' => 'zulu']);
-        \App\Models\CardProductPlacement::create(['card_product_id' => $z->id, 'placement_type' => 'sponsored', 'is_active' => true]);
+        CardProductPlacement::create(['card_product_id' => $z->id, 'placement_type' => 'sponsored', 'is_active' => true]);
         $html = $this->get('/cards')->assertOk()->assertSee('Sponsored')->getContent();
         $this->assertLessThan(strpos($html, 'Zulu Card'), strpos($html, 'Alpha Card'));
     }

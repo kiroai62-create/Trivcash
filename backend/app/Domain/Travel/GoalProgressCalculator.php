@@ -16,7 +16,7 @@ final class GoalProgressCalculator
 
     /**
      * @param  array{name:string,balance:int|null,source:string,as_of:?DateTimeImmutable}|null  $direct
-     *                                                                                             Balance already in the target programme
+     *                                                                                                   Balance already in the target programme
      * @param  list<array{name:string,balance:int|null,source:string,as_of:?DateTimeImmutable,transfer:?TransferRuleData}>  $contributors
      * @return array<string,mixed>
      */

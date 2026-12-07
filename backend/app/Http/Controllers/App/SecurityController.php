@@ -7,6 +7,7 @@ use App\Services\Audit\AuditLogger;
 use App\Services\Security\TotpService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rules\Password;
@@ -23,7 +24,7 @@ class SecurityController extends Controller
                 'current' => $s->id === $request->session()->getId(),
                 'agent' => self::describeAgent((string) $s->user_agent),
                 'ip' => $s->ip_address ? preg_replace('/\.\d+$/', '.•••', $s->ip_address) : null,
-                'last_active' => \Illuminate\Support\Carbon::createFromTimestamp($s->last_activity),
+                'last_active' => Carbon::createFromTimestamp($s->last_activity),
             ]);
 
         $pendingSecret = $request->session()->get('mfa.pending_secret');

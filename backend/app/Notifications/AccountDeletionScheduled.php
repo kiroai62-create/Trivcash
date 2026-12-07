@@ -2,9 +2,11 @@
 
 namespace App\Notifications;
 
+use App\Models\AccountDeletionRequest;
+
 class AccountDeletionScheduled extends BaseNotification
 {
-    public function __construct(public App\Models\AccountDeletionRequest $request) {}
+    public function __construct(public AccountDeletionRequest $request) {}
 
     public function title(): string
     {

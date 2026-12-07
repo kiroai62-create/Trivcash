@@ -12,6 +12,7 @@ use App\Models\User;
 use App\Models\WebhookEvent;
 use App\Notifications\SubscriptionChanged;
 use App\Services\Audit\AuditLogger;
+use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -111,7 +112,7 @@ class SubscriptionService
                 'payload' => $parsed['payload'],
                 'status' => 'received',
             ]);
-        } catch (\Illuminate\Database\UniqueConstraintViolationException) {
+        } catch (UniqueConstraintViolationException) {
             $existing = WebhookEvent::where('provider', $this->provider->key())->where('event_id', $parsed['event_id'])->first();
             if ($existing && $existing->status !== 'failed') {
                 return 'duplicate';

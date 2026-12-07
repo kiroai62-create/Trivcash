@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\App;
 
 use App\Http\Controllers\Controller;
+use App\Services\Privacy\PrivacyService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -53,7 +54,7 @@ class SettingsController extends Controller
         $previous = $user->profile?->notification_preferences ?? [];
         $user->profile()->updateOrCreate([], ['notification_preferences' => $prefs]);
         if (($previous['marketing_email'] ?? false) !== $prefs['marketing_email']) {
-            app(\App\Services\Privacy\PrivacyService::class)->recordConsent($user, 'marketing_email', $prefs['marketing_email']);
+            app(PrivacyService::class)->recordConsent($user, 'marketing_email', $prefs['marketing_email']);
         }
 
         return back()->with('success', 'Notification preferences saved.');

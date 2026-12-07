@@ -4,7 +4,10 @@ namespace Tests\Feature;
 
 use App\Models\DataExportRequest;
 use App\Models\User;
+use App\Services\Rewards\ComparisonService;
+use App\Services\Rewards\LoyaltyService;
 use App\Services\Support\TicketService;
+use App\Services\Travel\TravelService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Laravel\Sanctum\Sanctum;
 use Tests\TestCase;
@@ -31,10 +34,10 @@ class AuthorizationTest extends TestCase
         $this->b = User::factory()->create();
         $product = $this->productWithRule();
         $card = $this->a->cards()->create(['card_product_id' => $product->id, 'nickname' => 'A card']);
-        $acct = app(\App\Services\Rewards\LoyaltyService::class)->save($this->a, ['reward_programme_id' => $product->reward_programme_id, 'balance_points' => 5000]);
-        $cmp = app(\App\Services\Rewards\ComparisonService::class);
+        $acct = app(LoyaltyService::class)->save($this->a, ['reward_programme_id' => $product->reward_programme_id, 'balance_points' => 5000]);
+        $cmp = app(ComparisonService::class);
         $comparison = $cmp->store($this->a, $cmp->compareForUser($this->a, ['amount_paise' => 100000, 'payment_method' => 'online'], [$card->id]));
-        $calc = app(\App\Services\Travel\TravelService::class)->calculate($this->a, ['cash_price_paise' => 1000000, 'points_required' => 10000, 'taxes_paise' => 0, 'travellers' => 1])['calculation'];
+        $calc = app(TravelService::class)->calculate($this->a, ['cash_price_paise' => 1000000, 'points_required' => 10000, 'taxes_paise' => 0, 'travellers' => 1])['calculation'];
         $goal = $this->a->travelGoals()->create(['title' => 'A goal', 'target_programme_id' => $product->reward_programme_id, 'target_points' => 1000, 'status' => 'active']);
         $ticket = app(TicketService::class)->open($this->a, 'cards', 'A private ticket', 'Private ticket body text');
         $export = $this->a->dataExports()->create(['status' => 'ready', 'file_path' => 'user-'.$this->a->id.'/x.zip', 'expires_at' => now()->addDay()]);

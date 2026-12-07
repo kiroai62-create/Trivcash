@@ -4,6 +4,7 @@ namespace App\Admin;
 
 use App\Domain\Rewards\PaymentMethod;
 use App\Models;
+use App\Services\Billing\EntitlementService;
 
 /**
  * Declarative admin resources. Each entry defines the model, permissions,
@@ -204,7 +205,7 @@ class ResourceRegistry
                 'columns' => ['plan.name' => 'Plan', 'feature_key' => 'Feature', 'enabled' => 'Enabled', 'limit_value' => 'Limit'],
                 'fields' => [
                     'plan_id' => ['type' => 'belongs_to', 'label' => 'Plan', 'model' => Models\Plan::class, 'display' => 'name', 'rules' => 'required|integer|exists:plans,id', 'fillable_extra' => true],
-                    'feature_key' => ['type' => 'select', 'label' => 'Feature', 'options' => array_map(fn ($f) => $f['label'], \App\Services\Billing\EntitlementService::FEATURES), 'rules' => 'required|string|max:64'],
+                    'feature_key' => ['type' => 'select', 'label' => 'Feature', 'options' => array_map(fn ($f) => $f['label'], EntitlementService::FEATURES), 'rules' => 'required|string|max:64'],
                     'enabled' => ['type' => 'checkbox', 'label' => 'Enabled'],
                     'limit_value' => ['type' => 'number', 'label' => 'Limit (blank = unlimited)', 'rules' => 'nullable|integer|min:0|max:1000000'],
                 ],

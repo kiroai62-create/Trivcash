@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 
 #[Fillable([
     'issuer_id', 'card_network_id', 'reward_programme_id', 'name', 'slug', 'tier', 'joining_fee_paise',
@@ -75,7 +76,7 @@ class CardProduct extends Model
     }
 
     /** Only published rule versions are visible to customers. */
-    public function publishedRuleVersions(): \Illuminate\Database\Eloquent\Relations\HasManyThrough
+    public function publishedRuleVersions(): HasManyThrough
     {
         return $this->hasManyThrough(RewardRuleVersion::class, RewardRule::class)
             ->where('reward_rule_versions.status', RewardRuleVersion::STATUS_PUBLISHED);

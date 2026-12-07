@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\MorphTo;
 
 #[Fillable(['type', 'remindable_type', 'remindable_id', 'title', 'remind_on', 'sent_at'])]
 class UserReminder extends Model
@@ -22,7 +23,7 @@ class UserReminder extends Model
         return $this->belongsTo(User::class);
     }
 
-    public function remindable(): \Illuminate\Database\Eloquent\Relations\MorphTo
+    public function remindable(): MorphTo
     {
         return $this->morphTo();
     }

@@ -4,6 +4,7 @@ namespace App\Console\Commands;
 
 use App\Models\Admin;
 use App\Models\Role;
+use App\Services\Audit\AuditLogger;
 use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Validator;
@@ -48,7 +49,7 @@ class CreateAdmin extends Command
 
         $admin = Admin::create(['email' => $email, 'name' => $name, 'password' => $password, 'status' => 'active']);
         $admin->roles()->sync([$role->id]);
-        app(\App\Services\Audit\AuditLogger::class)->log('admin.created_from_cli', $admin, ['role' => $role->key]);
+        app(AuditLogger::class)->log('admin.created_from_cli', $admin, ['role' => $role->key]);
 
         $this->info("Admin {$email} created with role {$role->key}. Sign in at /".config('trivcash.admin.path').'/login and enrol an authenticator app.');
 

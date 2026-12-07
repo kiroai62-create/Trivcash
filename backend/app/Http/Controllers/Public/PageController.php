@@ -33,6 +33,7 @@ class PageController extends Controller
 
         if ($data) {
             $page = (new ContentPage)->forceFill($data);
+
             return view('public.content-page', [
                 'page' => $page,
                 'html' => Str::markdown($page->body, ['html_input' => 'strip', 'allow_unsafe_links' => false]),

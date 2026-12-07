@@ -5,6 +5,7 @@ namespace App\Notifications;
 use App\Models\User;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
 /**
@@ -45,9 +46,9 @@ abstract class BaseNotification extends Notification implements ShouldQueue
         return ['title' => $this->title(), 'body' => $this->body(), 'url' => $this->actionUrl(), 'kind' => class_basename($this)];
     }
 
-    public function toMail(object $notifiable): \Illuminate\Notifications\Messages\MailMessage
+    public function toMail(object $notifiable): MailMessage
     {
-        $mail = (new \Illuminate\Notifications\Messages\MailMessage)
+        $mail = (new MailMessage)
             ->subject($this->title().' | TrivCash')
             ->greeting('Hello '.($notifiable->name ?? ''))
             ->line($this->body());

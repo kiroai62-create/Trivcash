@@ -2,11 +2,13 @@
 
 namespace App\Notifications;
 
+use App\Models\SupportTicket;
+
 class SupportTicketUpdated extends BaseNotification
 {
     protected ?string $preference = 'support';
 
-    public function __construct(public App\Models\SupportTicket $ticket) {}
+    public function __construct(public SupportTicket $ticket) {}
 
     public function title(): string
     {

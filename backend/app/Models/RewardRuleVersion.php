@@ -2,7 +2,9 @@
 
 namespace App\Models;
 
+use App\Domain\Rewards\ComparisonEngine;
 use App\Domain\Rewards\RuleData;
+use App\Domain\Support\Money;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -142,8 +144,8 @@ class RewardRuleVersion extends Model
     {
         return match ($this->type) {
             'base_earn', 'accelerated_earn' => sprintf('%d pts per %s', $this->earn_points,
-                \App\Domain\Support\Money::format((int) $this->per_spend_paise, false)),
-            'cashback' => \App\Domain\Rewards\ComparisonEngine::bpsLabel((int) $this->cashback_bps).' cashback',
+                Money::format((int) $this->per_spend_paise, false)),
+            'cashback' => ComparisonEngine::bpsLabel((int) $this->cashback_bps).' cashback',
             'exclusion' => 'No rewards',
             default => $this->type,
         };

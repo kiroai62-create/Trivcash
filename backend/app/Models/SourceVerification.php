@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\MorphTo;
 
 #[Fillable(['verifiable_type', 'verifiable_id', 'source_url', 'outcome', 'notes', 'verified_by_admin_id', 'verified_at'])]
 class SourceVerification extends Model
@@ -21,7 +22,7 @@ class SourceVerification extends Model
         return $this->belongsTo(Admin::class, 'verified_by_admin_id');
     }
 
-    public function verifiable(): \Illuminate\Database\Eloquent\Relations\MorphTo
+    public function verifiable(): MorphTo
     {
         return $this->morphTo();
     }

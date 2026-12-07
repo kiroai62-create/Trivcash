@@ -5,9 +5,11 @@ namespace App\Http\Controllers\Admin;
 use App\Admin\ResourceRegistry;
 use App\Domain\Support\Money;
 use App\Http\Controllers\Controller;
+use App\Models\Plan;
 use App\Models\SourceVerification;
 use App\Services\Audit\AuditLogger;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\QueryException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
@@ -98,7 +100,7 @@ class ResourceController extends Controller
         $item = $r['model']::findOrFail($id);
         try {
             $item->delete();
-        } catch (\Illuminate\Database\QueryException) {
+        } catch (QueryException) {
             return back()->with('error', 'This '.$r['singular'].' is in use and cannot be deleted. Disable or archive it instead.');
         }
         $this->audit->log('admin.'.$resource.'.deleted', $item, []);
@@ -194,14 +196,14 @@ class ResourceController extends Controller
             }
         }
 
-        if (($r['model'] === \App\Models\Plan::class) && ! empty($attributes['is_purchasable'])
+        if (($r['model'] === Plan::class) && ! empty($attributes['is_purchasable'])
             && (empty($attributes['price_paise']) || $attributes['tax_bps'] === null || $attributes['interval'] === 'none')) {
             throw ValidationException::withMessages(['is_purchasable' => 'A plan can only be opened for purchase once it has a price, a GST rate and a billing interval.']);
         }
 
         DB::transaction(function () use ($item, $attributes, $relations, $r) {
-            if ($r['model'] === \App\Models\Plan::class && ! empty($attributes['is_default'])) {
-                \App\Models\Plan::where('id', '!=', $item->id ?? 0)->update(['is_default' => false]);
+            if ($r['model'] === Plan::class && ! empty($attributes['is_default'])) {
+                Plan::where('id', '!=', $item->id ?? 0)->update(['is_default' => false]);
             }
             $item->forceFill($attributes)->save();
             foreach ($relations as $rel => $ids) {

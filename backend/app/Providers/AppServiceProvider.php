@@ -16,6 +16,7 @@ use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
@@ -58,7 +59,7 @@ class AppServiceProvider extends ServiceProvider
         Model::preventSilentlyDiscardingAttributes(! $this->app->isProduction());
         Model::preventLazyLoading(! $this->app->isProduction());
         Model::handleLazyLoadingViolationUsing(function (Model $model, string $relation) {
-            \Illuminate\Support\Facades\Log::debug('lazy_load', ['model' => $model::class, 'relation' => $relation]);
+            Log::debug('lazy_load', ['model' => $model::class, 'relation' => $relation]);
         });
 
         if ($this->app->isProduction()) {
@@ -84,7 +85,22 @@ class AppServiceProvider extends ServiceProvider
 
     private function configureRateLimits(): void
     {
-        $rl = config('trivcash.rate_limits');
+        $rl = new class implements \ArrayAccess
+        {
+            public function offsetGet(mixed $k): int
+            {
+                return (int) config('trivcash.rate_limits.'.$k);
+            }
+
+            public function offsetExists(mixed $k): bool
+            {
+                return true;
+            }
+
+            public function offsetSet(mixed $k, mixed $v): void {}
+
+            public function offsetUnset(mixed $k): void {}
+        };
         $byUser = fn (Request $r) => $r->user()?->getAuthIdentifier() ? 'u:'.$r->user()->getAuthIdentifier() : 'ip:'.$r->ip();
         $email = fn (Request $r) => mb_strtolower(trim((string) $r->input('email')));
 

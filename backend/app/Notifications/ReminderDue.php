@@ -2,11 +2,13 @@
 
 namespace App\Notifications;
 
+use App\Models\UserReminder;
+
 class ReminderDue extends BaseNotification
 {
     protected ?string $preference = 'reminders';
 
-    public function __construct(public App\Models\UserReminder $reminder) {}
+    public function __construct(public UserReminder $reminder) {}
 
     public function title(): string
     {

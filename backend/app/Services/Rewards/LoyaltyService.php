@@ -6,6 +6,7 @@ use App\Models\LoyaltyAccount;
 use App\Models\PointsBalanceEntry;
 use App\Models\User;
 use App\Models\UserReminder;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 
 class LoyaltyService
@@ -17,7 +18,7 @@ class LoyaltyService
             $account ??= new LoyaltyAccount;
             $previous = $account->exists ? $account->balance_points : null;
 
-            $account->fill(\Illuminate\Support\Arr::except($data, ['note']));
+            $account->fill(Arr::except($data, ['note']));
             // Users can only enter manual balances. "connected" is reserved for verified integrations.
             $account->balance_source = LoyaltyAccount::SOURCE_MANUAL;
             $account->user_id = $user->id;

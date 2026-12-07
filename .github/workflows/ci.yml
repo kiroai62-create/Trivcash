@@ -1,0 +1,105 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: Laravel (${{ matrix.db }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        db: [sqlite, pgsql]
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: trivcash_test
+          POSTGRES_USER: trivcash
+          POSTGRES_PASSWORD: trivcash
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U trivcash" --health-interval 5s --health-timeout 5s --health-retries 10
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      DB_CONNECTION: ${{ matrix.db }}
+      DB_HOST: 127.0.0.1
+      DB_PORT: 5432
+      DB_DATABASE: ${{ matrix.db == 'pgsql' && 'trivcash_test' || ':memory:' }}
+      DB_USERNAME: trivcash
+      DB_PASSWORD: trivcash
+    steps:
+      - uses: actions/checkout@v5
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring, intl, bcmath, pdo_sqlite, pdo_pgsql, zip, sodium
+          coverage: none
+          tools: composer:v2
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - name: Composer install
+        run: composer install --no-interaction --prefer-dist --no-progress
+      - name: Composer security audit
+        run: composer audit --no-interaction
+      - name: npm ci, audit and build
+        run: |
+          npm ci --no-audit --no-fund
+          npm audit --omit=dev --audit-level=high
+          npm run build
+      - name: Prepare environment
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+      - name: Code style (Pint)
+        if: matrix.db == 'sqlite'
+        run: vendor/bin/pint --test
+      - name: Migrate, rollback and re-migrate
+        if: matrix.db == 'pgsql'
+        run: |
+          php artisan migrate --force
+          php artisan migrate:rollback --force
+          php artisan migrate --force
+          php artisan db:seed --force --no-interaction
+      - name: Tests
+        run: php -d memory_limit=1G vendor/bin/phpunit --colors=never ${{ matrix.db == 'pgsql' && '--exclude-group sqlite-only' || '' }}
+        env:
+          DB_URL: ''
+
+  mobile:
+    name: Flutter
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v5
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter --version
+      - run: flutter pub get
+      - name: Format check
+        run: dart format --output=none --set-exit-if-changed lib test
+      - run: flutter analyze --no-fatal-infos
+      - run: flutter test --reporter expanded
+      - name: Android debug build (compile check)
+        run: flutter build apk --debug --dart-define=API_BASE_URL=https://example.invalid/api/v1

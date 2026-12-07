@@ -18,8 +18,7 @@ use App\Integrations\Contracts\SmsProvider;
  * Bound for every partner integration that has no live, approved provider.
  * It never returns sample data: every call fails with IntegrationUnavailable.
  */
-class UnavailableProvider implements AwardAvailabilityProvider, BalanceSyncProvider, BillPaymentProvider, CreditScoreProvider,
-    FlightSearchProvider, GiftCardProvider, HotelSearchProvider, InsuranceProvider, LendingProvider, PushProvider, SmsProvider
+class UnavailableProvider implements AwardAvailabilityProvider, BalanceSyncProvider, BillPaymentProvider, CreditScoreProvider, FlightSearchProvider, GiftCardProvider, HotelSearchProvider, InsuranceProvider, LendingProvider, PushProvider, SmsProvider
 {
     public function __construct(private readonly string $key) {}
 
