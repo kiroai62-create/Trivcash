@@ -1,16 +1,10 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'src/app.dart';
+
 void main() {
-  runApp(const MainApp());
-}
-
-class MainApp extends StatelessWidget {
-  const MainApp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return const MaterialApp(
-      home: Scaffold(body: Center(child: Text('Hello World!'))),
-    );
-  }
+  WidgetsFlutterBinding.ensureInitialized();
+  // Automatic provider retry is disabled so failures are shown to the user with a retry button.
+  runApp(ProviderScope(retry: (_, _) => null, child: const TrivCashApp()));
 }

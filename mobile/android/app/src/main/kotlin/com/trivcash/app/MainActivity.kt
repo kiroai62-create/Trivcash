@@ -1,4 +1,4 @@
-package com.trivcash.trivcash
+package com.trivcash.app
 
 import io.flutter.embedding.android.FlutterActivity
 
