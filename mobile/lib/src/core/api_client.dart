@@ -77,7 +77,8 @@ class ApiClient {
       case DioExceptionType.receiveTimeout:
       case DioExceptionType.connectionError:
         return ApiException(
-          message: 'Cannot reach TrivCash. Check your connection and try again.',
+          message:
+              'Cannot reach TrivCash. Check your connection and try again.',
           code: 'network',
         );
       default:
@@ -105,6 +106,11 @@ class ApiClient {
     if (status == 429) {
       message = 'Too many requests. Please wait a moment and try again.';
     }
-    return ApiException(message: message, code: code, status: status, fieldErrors: fields);
+    return ApiException(
+      message: message,
+      code: code,
+      status: status,
+      fieldErrors: fields,
+    );
   }
 }

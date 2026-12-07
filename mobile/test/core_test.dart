@@ -33,16 +33,43 @@ void main() {
 
   group('ApiClient', () {
     test('adds bearer token and parses data', () async {
-      final adapter = FakeAdapter({'GET /auth/me': (200, {'data': userJson()})});
-      final client = ApiClient(baseUrl: 'https://api.test/api/v1', tokens: MemoryTokenStore('tok-123'), dio: Dio()..httpClientAdapter = adapter);
+      final adapter = FakeAdapter({
+        'GET /auth/me': (200, {'data': userJson()}),
+      });
+      final client = ApiClient(
+        baseUrl: 'https://api.test/api/v1',
+        tokens: MemoryTokenStore('tok-123'),
+        dio: Dio()..httpClientAdapter = adapter,
+      );
       final res = await client.get('auth/me');
-      expect(AppUser.fromJson((res['data'] as Map).cast<String, dynamic>()).email, 'asha@example.com');
-      expect(adapter.requests.single.headers['Authorization'], 'Bearer tok-123');
+      expect(
+        AppUser.fromJson((res['data'] as Map).cast<String, dynamic>()).email,
+        'asha@example.com',
+      );
+      expect(
+        adapter.requests.single.headers['Authorization'],
+        'Bearer tok-123',
+      );
     });
 
     test('maps validation errors to field messages', () async {
-      final adapter = FakeAdapter({'POST /cards': (422, {'message': 'Some fields need attention.', 'code': 'validation_failed', 'errors': {'nickname': ['Do not enter your card number.']}})});
-      final client = ApiClient(baseUrl: 'https://api.test/api/v1', tokens: MemoryTokenStore(), dio: Dio()..httpClientAdapter = adapter);
+      final adapter = FakeAdapter({
+        'POST /cards': (
+          422,
+          {
+            'message': 'Some fields need attention.',
+            'code': 'validation_failed',
+            'errors': {
+              'nickname': ['Do not enter your card number.'],
+            },
+          },
+        ),
+      });
+      final client = ApiClient(
+        baseUrl: 'https://api.test/api/v1',
+        tokens: MemoryTokenStore(),
+        dio: Dio()..httpClientAdapter = adapter,
+      );
       try {
         await client.post('cards', {'nickname': '4111'});
         fail('should throw');
@@ -54,25 +81,76 @@ void main() {
 
     test('401 triggers session expiry callback', () async {
       var expired = false;
-      final adapter = FakeAdapter({'GET /cards': (401, {'message': 'Please sign in again.', 'code': 'unauthenticated'})});
-      final client = ApiClient(baseUrl: 'https://api.test/api/v1', tokens: MemoryTokenStore('t'), dio: Dio()..httpClientAdapter = adapter, onUnauthenticated: () => expired = true);
-      await expectLater(client.get('cards'), throwsA(isA<ApiException>().having((e) => e.isUnauthenticated, 'unauth', true)));
+      final adapter = FakeAdapter({
+        'GET /cards': (
+          401,
+          {'message': 'Please sign in again.', 'code': 'unauthenticated'},
+        ),
+      });
+      final client = ApiClient(
+        baseUrl: 'https://api.test/api/v1',
+        tokens: MemoryTokenStore('t'),
+        dio: Dio()..httpClientAdapter = adapter,
+        onUnauthenticated: () => expired = true,
+      );
+      await expectLater(
+        client.get('cards'),
+        throwsA(
+          isA<ApiException>().having(
+            (e) => e.isUnauthenticated,
+            'unauth',
+            true,
+          ),
+        ),
+      );
       expect(expired, isTrue);
     });
 
     test('429 and 503 produce friendly messages', () async {
       final adapter = FakeAdapter({
         'GET /a': (429, {'message': 'x', 'code': 'rate_limited'}),
-        'POST /assistant': (503, {'message': 'The assistant is not available yet.', 'code': 'integration_unavailable'}),
+        'POST /assistant': (
+          503,
+          {
+            'message': 'The assistant is not available yet.',
+            'code': 'integration_unavailable',
+          },
+        ),
       });
-      final client = ApiClient(baseUrl: 'https://api.test/api/v1', tokens: MemoryTokenStore(), dio: Dio()..httpClientAdapter = adapter);
-      await expectLater(client.get('a'), throwsA(isA<ApiException>().having((e) => e.message, 'msg', contains('Too many requests'))));
-      await expectLater(client.post('assistant'), throwsA(isA<ApiException>().having((e) => e.isUnavailable, 'unavailable', true)));
+      final client = ApiClient(
+        baseUrl: 'https://api.test/api/v1',
+        tokens: MemoryTokenStore(),
+        dio: Dio()..httpClientAdapter = adapter,
+      );
+      await expectLater(
+        client.get('a'),
+        throwsA(
+          isA<ApiException>().having(
+            (e) => e.message,
+            'msg',
+            contains('Too many requests'),
+          ),
+        ),
+      );
+      await expectLater(
+        client.post('assistant'),
+        throwsA(
+          isA<ApiException>().having(
+            (e) => e.isUnavailable,
+            'unavailable',
+            true,
+          ),
+        ),
+      );
     });
   });
 
   test('models tolerate missing fields', () {
-    final a = LoyaltyAccount.fromJson({'id': 3, 'programme': {'id': 1, 'name': 'Demo', 'type': 'card'}, 'freshness': 'manual'});
+    final a = LoyaltyAccount.fromJson({
+      'id': 3,
+      'programme': {'id': 1, 'name': 'Demo', 'type': 'card'},
+      'freshness': 'manual',
+    });
     expect(a.title, 'Demo');
     expect(a.balancePoints, isNull);
   });

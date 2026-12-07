@@ -9,7 +9,12 @@ class AppShell extends StatelessWidget {
 
   static const tabs = [
     ('/home', Icons.home_outlined, Icons.home, 'Home'),
-    ('/wallet', Icons.account_balance_wallet_outlined, Icons.account_balance_wallet, 'Wallet'),
+    (
+      '/wallet',
+      Icons.account_balance_wallet_outlined,
+      Icons.account_balance_wallet,
+      'Wallet',
+    ),
     ('/compare', Icons.balance_outlined, Icons.balance, 'Compare'),
     ('/travel', Icons.flight_outlined, Icons.flight, 'Travel'),
     ('/more', Icons.menu, Icons.menu, 'More'),
@@ -27,16 +32,25 @@ class AppShell extends StatelessWidget {
     if (wide) {
       return Scaffold(
         body: SafeArea(
-          child: Row(children: [
-            NavigationRail(
-              selectedIndex: _index,
-              onDestinationSelected: go,
-              labelType: NavigationRailLabelType.all,
-              destinations: [for (final t in tabs) NavigationRailDestination(icon: Icon(t.$2), selectedIcon: Icon(t.$3), label: Text(t.$4))],
-            ),
-            const VerticalDivider(width: 1),
-            Expanded(child: child),
-          ]),
+          child: Row(
+            children: [
+              NavigationRail(
+                selectedIndex: _index,
+                onDestinationSelected: go,
+                labelType: NavigationRailLabelType.all,
+                destinations: [
+                  for (final t in tabs)
+                    NavigationRailDestination(
+                      icon: Icon(t.$2),
+                      selectedIcon: Icon(t.$3),
+                      label: Text(t.$4),
+                    ),
+                ],
+              ),
+              const VerticalDivider(width: 1),
+              Expanded(child: child),
+            ],
+          ),
         ),
       );
     }
@@ -45,7 +59,14 @@ class AppShell extends StatelessWidget {
       bottomNavigationBar: NavigationBar(
         selectedIndex: _index,
         onDestinationSelected: go,
-        destinations: [for (final t in tabs) NavigationDestination(icon: Icon(t.$2), selectedIcon: Icon(t.$3), label: t.$4)],
+        destinations: [
+          for (final t in tabs)
+            NavigationDestination(
+              icon: Icon(t.$2),
+              selectedIcon: Icon(t.$3),
+              label: t.$4,
+            ),
+        ],
       ),
     );
   }
@@ -65,13 +86,18 @@ class PageBody extends StatelessWidget {
         Center(
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 760),
-            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-              for (final c in children) ...[c, const SizedBox(height: 12)],
-            ]),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (final c in children) ...[c, const SizedBox(height: 12)],
+              ],
+            ),
           ),
         ),
       ],
     );
-    return onRefresh == null ? list : RefreshIndicator(onRefresh: onRefresh!, child: list);
+    return onRefresh == null
+        ? list
+        : RefreshIndicator(onRefresh: onRefresh!, child: list);
   }
 }
