@@ -169,7 +169,7 @@ return [
     |
     */
 
-    'secure' => env('SESSION_SECURE_COOKIE', env('APP_ENV') === 'production'),
+    'secure' => filter_var(env('SESSION_SECURE_COOKIE') ?: (env('APP_ENV') === 'production'), FILTER_VALIDATE_BOOL),
 
     /*
     |--------------------------------------------------------------------------

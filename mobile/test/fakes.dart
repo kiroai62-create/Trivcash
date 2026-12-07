@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart';
 import 'package:trivcash/src/core/api_client.dart';
 import 'package:trivcash/src/core/config.dart';
 import 'package:trivcash/src/core/token_store.dart';
