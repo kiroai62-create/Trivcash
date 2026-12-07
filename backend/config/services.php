@@ -35,4 +35,26 @@ return [
         ],
     ],
 
+    // Subscription payments. Leave empty to keep paid plans unavailable.
+    'razorpay' => [
+        'key_id' => env('RAZORPAY_KEY_ID'),
+        'key_secret' => env('RAZORPAY_KEY_SECRET'),
+        'webhook_secret' => env('RAZORPAY_WEBHOOK_SECRET'),
+        'base_url' => env('RAZORPAY_BASE_URL', 'https://api.razorpay.com/v1'),
+        'timeout' => (int) env('RAZORPAY_TIMEOUT', 10),
+    ],
+
+    // AI assistant. Leave AI_API_KEY empty to keep the assistant unavailable.
+    'ai' => [
+        'provider' => env('AI_PROVIDER', 'openai_compatible'),
+        'base_url' => env('AI_BASE_URL'),
+        'api_key' => env('AI_API_KEY'),
+        'model' => env('AI_MODEL'),
+        'timeout' => (int) env('AI_TIMEOUT', 20),
+        'max_output_tokens' => (int) env('AI_MAX_OUTPUT_TOKENS', 600),
+    ],
+
+    // Key used to pseudonymise IP addresses in consent and contact records.
+    'ip_hash_key' => env('IP_HASH_KEY'),
+
 ];

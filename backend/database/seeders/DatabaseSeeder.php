@@ -2,24 +2,20 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
     /**
-     * Seed the application's database.
+     * Production: only roles/permissions and reference data.
+     * Local/testing: also the clearly labelled fictional demo catalogue.
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        $this->call([RolesAndPermissionsSeeder::class, PlatformSeeder::class]);
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        if (! app()->isProduction() && config('trivcash.demo_data_allowed') && $this->command?->confirm('Seed the FICTIONAL demo catalogue (labelled demo)?', true) !== false) {
+            $this->call(DemoCatalogueSeeder::class);
+        }
     }
 }

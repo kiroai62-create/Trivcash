@@ -33,8 +33,18 @@ return [
         'local' => [
             'driver' => 'local',
             'root' => storage_path('app/private'),
-            'serve' => true,
+            'serve' => false,
             'throw' => false,
+            'report' => false,
+        ],
+
+        // Private user data exports. Never publicly served; downloads go through an authorised controller.
+        'exports' => [
+            'driver' => env('EXPORTS_DISK_DRIVER', 'local'),
+            'root' => storage_path('app/private/exports'),
+            'visibility' => 'private',
+            'serve' => false,
+            'throw' => true,
             'report' => false,
         ],
 

@@ -93,7 +93,7 @@ final class OptionResult
 
     public function source(string $label, ?string $url, ?\DateTimeImmutable $verifiedAt, bool $stale = false): void
     {
-        $key = $url ?? $label;
+        $key = $label.'|'.($url ?? '');
         $this->sources[$key] = [
             'label' => $label,
             'url' => $url,
