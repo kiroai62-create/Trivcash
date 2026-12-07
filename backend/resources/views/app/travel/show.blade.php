@@ -1,5 +1,6 @@
+@use('App\Domain\Support\Money')
 <x-layouts.app title="Cash or points result">
-    @php use App\Domain\Support\Money; $r = $result; @endphp
+@php $r = $result; @endphp
     <x-ui.page-header title="Cash or points?" :subtitle="trim(($calc->origin ?: '').' → '.($calc->destination ?: ''), ' →').($calc->depart_on ? ' · '.$calc->depart_on->format('j M Y') : '').' · '.$calc->travellers.' traveller'.($calc->travellers > 1 ? 's' : '')">
         <x-slot:actions><a href="{{ route('app.travel.index') }}" class="btn btn-secondary">New calculation</a></x-slot:actions>
     </x-ui.page-header>

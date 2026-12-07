@@ -17,6 +17,8 @@ class Admin extends Authenticatable
     /** @use HasFactory<AdminFactory> */
     use HasFactory, Notifiable;
 
+    protected $attributes = ['status' => 'active'];
+
     /** @var array<string,bool>|null */
     private ?array $permissionCache = null;
 

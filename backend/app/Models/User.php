@@ -28,6 +28,9 @@ class User extends Authenticatable implements MustVerifyEmail
 
     public const STATUS_PENDING_DELETION = 'pending_deletion';
 
+    /** Mirrors database defaults so new instances have them before a refresh. */
+    protected $attributes = ['status' => self::STATUS_ACTIVE, 'locale' => 'en'];
+
     protected function casts(): array
     {
         return [

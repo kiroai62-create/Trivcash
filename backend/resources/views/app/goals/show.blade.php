@@ -1,5 +1,5 @@
+@use('App\Domain\Support\Money')
 <x-layouts.app :title="$goal->title">
-    @php use App\Domain\Support\Money; @endphp
     <x-ui.page-header eyebrow="Travel goal" :title="$goal->title" :subtitle="($goal->destination ?: '').($goal->target_date ? ' · by '.$goal->target_date->format('j M Y') : '')">
         <x-slot:actions><a href="{{ route('app.goals.edit', $goal) }}" class="btn btn-secondary"><x-icon name="edit" class="size-4" />Edit</a><a href="{{ route('app.travel.index') }}" class="btn btn-primary"><x-icon name="plane" class="size-4" />Check a redemption</a></x-slot:actions>
     </x-ui.page-header>

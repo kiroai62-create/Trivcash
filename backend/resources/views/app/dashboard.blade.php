@@ -1,5 +1,5 @@
+@use('App\Domain\Support\Money')
 <x-layouts.app title="Dashboard">
-    @php use App\Domain\Support\Money; @endphp
     <x-ui.page-header :title="'Hello, '.\Illuminate\Support\Str::of($user->name)->before(' ')" subtitle="Your cards, balances and plans in one place.">
         <x-slot:actions>
             <a href="{{ route('app.compare.index') }}" class="btn btn-primary"><x-icon name="scale" class="size-4" />Find the best card</a>

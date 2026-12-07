@@ -1,5 +1,5 @@
+@use('App\Domain\Support\Money')
 @php
-    use App\Domain\Support\Money;
     $v = $version;
     $rupees = fn ($p) => $p ? Money::toRupeeString((int) $p) : '';
 @endphp

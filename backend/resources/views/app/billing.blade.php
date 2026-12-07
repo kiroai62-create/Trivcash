@@ -1,5 +1,5 @@
+@use('App\Domain\Support\Money')
 <x-layouts.app title="Plan and billing">
-    @php use App\Domain\Support\Money; @endphp
     <x-ui.page-header title="Plan and billing" />
     <div class="grid gap-6 lg:grid-cols-3">
         <section class="card card-pad">

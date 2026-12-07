@@ -1,5 +1,5 @@
+@use('App\Domain\Support\Money')
 <x-layouts.app title="Offers and gift cards">
-    @php use App\Domain\Support\Money; @endphp
     <x-ui.page-header title="Offers and gift cards" subtitle="Verified offers that are live today. Always check the official terms before you pay." />
     <form method="GET" class="card card-pad mb-6 flex flex-col gap-3 sm:flex-row sm:items-end" role="search">
         <div class="flex-1"><x-ui.field name="q" label="Search offers" :value="$filters['q'] ?? ''" /></div>

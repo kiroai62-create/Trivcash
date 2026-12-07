@@ -1,4 +1,4 @@
-@php use App\Domain\Support\Money; @endphp
+@use('App\Domain\Support\Money')
 <dl class="grid grid-cols-2 gap-x-6 gap-y-4 text-sm sm:grid-cols-3">
     <div><dt class="text-muted">Joining fee</dt><dd class="mt-0.5 font-medium">{{ $product->joining_fee_paise === null ? 'Not recorded' : Money::format($product->joining_fee_paise, false) }}</dd></div>
     <div><dt class="text-muted">Annual fee</dt><dd class="mt-0.5 font-medium">{{ $product->annual_fee_paise === null ? 'Not recorded' : Money::format($product->annual_fee_paise, false) }}</dd>@if($product->annual_fee_waiver)<dd class="text-[13px] text-muted">{{ $product->annual_fee_waiver }}</dd>@endif</div>

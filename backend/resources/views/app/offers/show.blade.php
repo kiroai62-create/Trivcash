@@ -1,5 +1,5 @@
+@use('App\Domain\Support\Money')
 <x-layouts.app :title="$offer->title">
-    @php use App\Domain\Support\Money; @endphp
     <x-ui.page-header :eyebrow="ucfirst(str_replace('_', ' ', $offer->type)).' offer'" :title="$offer->title" />
     <div class="mb-5 flex flex-wrap gap-2"><x-ui.verified :at="$offer->last_verified_at" :source="$offer->source_url" />@if($offer->is_sponsored)<x-ui.badge type="sponsored">Sponsored{{ $offer->partner ? ' by '.$offer->partner->name : '' }}</x-ui.badge>@endif @if($offer->is_demo)<x-ui.badge type="demo">Demo data</x-ui.badge>@endif</div>
     <div class="grid gap-6 lg:grid-cols-3">

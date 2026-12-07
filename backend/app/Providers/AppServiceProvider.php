@@ -55,7 +55,8 @@ class AppServiceProvider extends ServiceProvider
     {
         // Strict models outside production: unknown attributes and silently discarded
         // mass-assignment throw. Lazy loading is logged (not thrown) so N+1 issues surface in logs.
-        Model::shouldBeStrict(! $this->app->isProduction());
+        Model::preventSilentlyDiscardingAttributes(! $this->app->isProduction());
+        Model::preventLazyLoading(! $this->app->isProduction());
         Model::handleLazyLoadingViolationUsing(function (Model $model, string $relation) {
             \Illuminate\Support\Facades\Log::debug('lazy_load', ['model' => $model::class, 'relation' => $relation]);
         });

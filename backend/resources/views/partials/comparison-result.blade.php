@@ -1,6 +1,6 @@
+@use('App\Domain\Support\Money')
 {{-- Renders a ComparisonResult::toArray() payload. All text is escaped. --}}
 @php
-    use App\Domain\Support\Money;
     $decisionMeta = [
         'recommended' => ['success', 'Best estimated option'],
         'tentative' => ['warning', 'Tentative result. Check the details'],

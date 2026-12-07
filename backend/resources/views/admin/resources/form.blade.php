@@ -1,6 +1,6 @@
+@use('App\Domain\Support\Money')
 <x-layouts.admin :title="($item->exists ? 'Edit ' : 'New ').$r['singular']">
-    @php
-        use App\Domain\Support\Money;
+@php
         $val = function ($name, $f) use ($item) {
             $v = old($name, $item->{$name} ?? null);
             if (old($name) !== null) return $v;

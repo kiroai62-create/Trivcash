@@ -1,5 +1,5 @@
+@use('App\Domain\Support\Money')
 <x-layouts.public title="Compare cards" description="Compare up to four credit cards side by side.">
-    @php use App\Domain\Support\Money; @endphp
     <div class="container-page py-12">
         <x-ui.page-header eyebrow="Card discovery" title="Compare cards side by side" />
         <form method="GET" class="card card-pad mb-6 flex flex-col gap-3 sm:flex-row sm:items-end">
