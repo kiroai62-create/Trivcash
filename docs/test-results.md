@@ -12,7 +12,7 @@ Recorded on 7 December 2026. Re-run with `php artisan test` (backend) and `flutt
 | Pint code style | sandbox + CI | passed |
 | `composer audit`, `npm audit --omit=dev --audit-level=high` | GitHub Actions | passed (no reported advisories at run time) |
 | Flutter `dart format` check | GitHub Actions | passed (formatting applied by CI toolchain) |
-| `flutter analyze` | GitHub Actions | 0 errors, 0 warnings (style infos fixed in the final commit; re-check CI) |
+| `flutter analyze` | GitHub Actions | No issues found |
 | `flutter test` | GitHub Actions | **19 passed, 0 failed** |
 | `flutter build apk --debug` | GitHub Actions (Linux) | built |
 | iOS build | not run | requires macOS + Xcode |
