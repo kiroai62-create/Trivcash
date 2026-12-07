@@ -1,0 +1,85 @@
+{
+  "assumptions": {
+    "registered_users_eoy": [
+      50000,
+      250000,
+      800000
+    ],
+    "paid_conversion_eoy": [
+      0.025,
+      0.035,
+      0.045
+    ],
+    "subscription_price_inr": 999,
+    "card_referral_rate": [
+      0.005,
+      0.01,
+      0.012
+    ],
+    "referral_payout_inr": 1500,
+    "partner_commissions_inr": [
+      0,
+      1000000,
+      6000000
+    ],
+    "team_cost_inr": [
+      7200000,
+      15600000,
+      27600000
+    ],
+    "marketing_inr": [
+      3000000,
+      6000000,
+      12000000
+    ],
+    "infra_tools_inr": [
+      1200000,
+      2400000,
+      4800000
+    ],
+    "compliance_legal_inr": [
+      1000000,
+      1200000,
+      1800000
+    ]
+  },
+  "years": [
+    {
+      "year": 1,
+      "users": 50000,
+      "paid": 1250,
+      "subs": 624375.0,
+      "referrals": 125,
+      "ref_rev": 187500,
+      "partner": 0,
+      "revenue": 811875.0,
+      "cost": 12400000,
+      "net": -11588125.0
+    },
+    {
+      "year": 2,
+      "users": 250000,
+      "paid": 8750,
+      "subs": 4995000.0,
+      "referrals": 1500,
+      "ref_rev": 2250000,
+      "partner": 1000000,
+      "revenue": 8245000.0,
+      "cost": 25200000,
+      "net": -16955000.0
+    },
+    {
+      "year": 3,
+      "users": 800000,
+      "paid": 36000,
+      "subs": 22352625.0,
+      "referrals": 6300,
+      "ref_rev": 9450000,
+      "partner": 6000000,
+      "revenue": 37802625.0,
+      "cost": 46200000,
+      "net": -8397375.0
+    }
+  ],
+  "burn_18m": 20065625.0
+}

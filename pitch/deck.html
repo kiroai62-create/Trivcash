@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TrivCash — Investor Presentation</title>
+<style>
+  @page { size: 1920px 1080px; margin: 0; }
+  :root {
+    --ink: #0b1f33; --ink2: #13304a; --brand: #0e7a69; --brand2: #3cb39b; --brandbg: #eefaf7;
+    --accent: #e39b17; --accentbg: #fdf1d6; --canvas: #f5f7f9; --line: #e2e7ec; --muted: #5b6b7b; --red: #b91c1c;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #555; }
+  body { font-family: "Noto Sans", "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .slide { width: 1920px; height: 1080px; position: relative; overflow: hidden; background: #fff; page-break-after: always; break-after: page; padding: 96px 120px 110px; display: flex; flex-direction: column; }
+  .slide.dark { background: var(--ink); color: #fff; }
+  .slide.canvas { background: var(--canvas); }
+  .eyebrow { font-size: 22px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; color: var(--brand); margin-bottom: 18px; }
+  .dark .eyebrow { color: var(--brand2); }
+  h1 { font-size: 92px; line-height: 1.04; letter-spacing: -.02em; font-weight: 700; }
+  h2 { font-size: 60px; line-height: 1.1; letter-spacing: -.015em; font-weight: 700; max-width: 1500px; }
+  h3 { font-size: 30px; font-weight: 700; margin-bottom: 10px; }
+  p, li { font-size: 26px; line-height: 1.5; }
+  .lead { font-size: 32px; line-height: 1.45; color: var(--muted); max-width: 1400px; margin-top: 22px; }
+  .dark .lead { color: rgba(255,255,255,.75); }
+  .muted { color: var(--muted); }
+  .grow { flex: 1; }
+  .row { display: flex; gap: 40px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+  .card { background: #fff; border: 1.5px solid var(--line); border-radius: 22px; padding: 36px; box-shadow: 0 2px 4px rgba(11,31,51,.05); }
+  .canvas .card { background: #fff; }
+  .dark .card { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.14); box-shadow: none; }
+  .stat { font-size: 76px; font-weight: 800; letter-spacing: -.02em; line-height: 1; color: var(--ink); }
+  .dark .stat { color: #fff; }
+  .stat small { font-size: 34px; font-weight: 700; }
+  .stat-label { margin-top: 14px; font-size: 24px; line-height: 1.4; color: var(--muted); }
+  .dark .stat-label { color: rgba(255,255,255,.7); }
+  .src { font-size: 17px; color: #8a97a4; margin-top: 12px; }
+  .dark .src { color: rgba(255,255,255,.45); }
+  .footer { position: absolute; left: 120px; right: 120px; bottom: 40px; display: flex; justify-content: space-between; font-size: 18px; color: #9aa6b2; }
+  .dark .footer { color: rgba(255,255,255,.4); }
+  .logo { display: inline-flex; align-items: center; gap: 16px; font-weight: 800; font-size: 40px; letter-spacing: -.01em; }
+  .logo svg { width: 64px; height: 64px; }
+  .logo b { color: var(--brand2); font-weight: 800; }
+  .pill { display: inline-flex; align-items: center; gap: 8px; padding: 8px 18px; border-radius: 999px; font-size: 20px; font-weight: 600; border: 1.5px solid; }
+  .p-ver { color: #166534; background: #ecfdf5; border-color: #a7f3d0; }
+  .p-est { color: #075985; background: #f0f9ff; border-color: #bae6fd; }
+  .p-stale { color: #78350f; background: #fffbeb; border-color: #fcd34d; }
+  .p-man { color: #5b21b6; background: #f5f3ff; border-color: #ddd6fe; }
+  .p-na { color: #475569; background: #f1f5f9; border-color: #cbd5e1; }
+  .p-sp { color: #9a5c07; background: var(--accentbg); border-color: #f0b43c; }
+  .num { display: inline-flex; width: 52px; height: 52px; border-radius: 999px; background: var(--brand); color: #fff; font-weight: 800; font-size: 24px; align-items: center; justify-content: center; flex-shrink: 0; }
+  ul.clean { list-style: none; }
+  ul.clean li { position: relative; padding-left: 40px; margin: 12px 0; }
+  ul.clean li::before { content: ""; position: absolute; left: 4px; top: 14px; width: 16px; height: 16px; border-radius: 50%; background: var(--brand2); }
+  .shot { border-radius: 18px; border: 1.5px solid var(--line); box-shadow: 0 30px 60px -20px rgba(11,31,51,.35); overflow: hidden; background: #fff; }
+  .shot img { display: block; width: 100%; }
+  table { width: 100%; border-collapse: collapse; font-size: 24px; }
+  th { text-align: left; font-size: 19px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 16px 18px; border-bottom: 2px solid var(--line); }
+  td { padding: 18px; border-bottom: 1.5px solid var(--line); vertical-align: top; }
+  td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; }
+  .hl { background: var(--brandbg); }
+  .tag { display: inline-block; font-size: 18px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: 6px 14px; border-radius: 8px; background: var(--accentbg); color: #9a5c07; }
+  .bar { height: 26px; border-radius: 999px; background: var(--brand); }
+  .placeholder { border: 2px dashed #f0b43c; background: #fffaf0; color: #9a5c07; border-radius: 16px; padding: 22px 26px; font-size: 22px; }
+  .dark .placeholder { background: rgba(240,180,60,.1); color: #f0c060; border-color: rgba(240,180,60,.6); }
+  .bg-glow { position: absolute; inset: 0; background: radial-gradient(900px 600px at 85% 15%, rgba(60,179,155,.35), transparent 60%), radial-gradient(700px 500px at 5% 95%, rgba(227,155,23,.18), transparent 60%); pointer-events: none; }
+  .quote { font-size: 40px; line-height: 1.35; font-weight: 600; letter-spacing: -.01em; }
+</style>
+</head>
+<body>
+
+<!-- 1. Cover -->
+<section class="slide dark">
+  <div class="bg-glow"></div>
+  <div class="logo" style="position:relative">
+    <svg viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#13304a"/><path d="M9 25.5c6-10.5 16-13.5 22-12" fill="none" stroke="#3cb39b" stroke-width="3" stroke-linecap="round"/><circle cx="31" cy="13.5" r="3" fill="#f0b43c"/><path d="M12 29.5h16" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M20 19.5v10" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>
+    <span>Triv<b>Cash</b></span>
+  </div>
+  <div class="grow" style="display:flex;flex-direction:column;justify-content:center;position:relative">
+    <div class="eyebrow">Investor presentation · Seed round</div>
+    <h1 style="max-width:1450px">India's 12 crore credit cards earn rewards most people never fully use.</h1>
+    <p class="lead" style="max-width:1300px">TrivCash tells people which card to use, what their points are really worth, and when points beat cash for travel, with every rule and source shown.</p>
+  </div>
+  <div class="row" style="position:relative;align-items:flex-end;justify-content:space-between">
+    <div class="placeholder">[Founder name] · [Title] · [email] · [phone]</div>
+    <div style="font-size:22px;color:rgba(255,255,255,.55)">trivcash.com · December 2026 · Confidential</div>
+  </div>
+</section>
+
+<!-- 2. Problem -->
+<section class="slide">
+  <div class="eyebrow">The problem</div>
+  <h2>Card rewards are valuable, but the rules are too complex to use well</h2>
+  <div class="grid3" style="margin-top:56px">
+    <div class="card">
+      <h3>Too many rules</h3>
+      <p class="muted">Each card has different rates by category and merchant, monthly caps, excluded spends (rent, wallets, fuel), payment-method conditions and offer fine print.</p>
+    </div>
+    <div class="card">
+      <h3>Rules keep changing</h3>
+      <p class="muted">Issuers regularly cut rates and shorten point validity. In 2026 IDFC First Bank capped reward-point validity on some cards to two years, one of several such changes.</p>
+      <p class="src">Indian Express, May 2026</p>
+    </div>
+    <div class="card">
+      <h3>Points go to waste</h3>
+      <p class="muted">Half of surveyed card users said they let reward points expire, mostly because they didn't track them.</p>
+      <p class="src">Consumer survey reported by News18, April 2025</p>
+    </div>
+  </div>
+  <div class="card" style="margin-top:36px;display:flex;align-items:center;gap:40px;background:var(--brandbg);border-color:#a9e4d6">
+    <div class="stat" style="color:var(--brand)">~2</div>
+    <p style="font-size:28px">active cards per cardholder in India (10.7 crore active cards ÷ 5.2 crore cardholders, March 2026). Picking the right card for each purchase is a decision people make several times a day, without the information they need.</p>
+  </div>
+  <div class="src" style="margin-top:14px">TransUnion CIBIL "Beyond the Swipe", 2026</div>
+  <div class="footer"><span>TrivCash</span><span>2</span></div>
+</section>
+
+<!-- 3. Market data -->
+<section class="slide canvas">
+  <div class="eyebrow">Why now</div>
+  <h2>Card usage and travel are both at record highs</h2>
+  <div class="grid4" style="margin-top:60px">
+    <div class="card"><div class="stat">12.16<small> Cr</small></div><div class="stat-label">credit cards in circulation, June 2026</div><div class="src">RBI data via GrabOn, 2026</div></div>
+    <div class="card"><div class="stat">₹23.6<small> L Cr</small></div><div class="stat-label">spent on credit cards in FY 2025-26, up ~12% YoY</div><div class="src">RBI data via GrabOn, 2026</div></div>
+    <div class="card"><div class="stat">₹2.45<small> L Cr</small></div><div class="stat-label">card spend in a single month, October 2026 (festive peak)</div><div class="src">RBI data via Livemint, Nov 2026</div></div>
+    <div class="card"><div class="stat">5.2<small> Cr</small></div><div class="stat-label">unique cardholders, only ~25% of India's 25 Cr credit-active people</div><div class="src">TransUnion CIBIL, 2026</div></div>
+  </div>
+  <div class="grid3" style="margin-top:32px">
+    <div class="card"><div class="stat">3.27<small> Cr</small></div><div class="stat-label">outbound trips by Indians in 2025, a record (3.08 Cr in 2024)</div><div class="src">Ministry of Tourism via NDTV, 2026</div></div>
+    <div class="card"><div class="stat">16.7<small> Cr</small></div><div class="stat-label">domestic air passengers in 2025</div><div class="src">DGCA via ET, 2026</div></div>
+    <div class="card"><div class="stat">78.7<small> M</small></div><div class="stat-label">international air passengers in FY 2025-26, +6.1%</div><div class="src">DGCA via ET TravelWorld, 2026</div></div>
+  </div>
+  <p class="muted" style="margin-top:36px;font-size:26px">Card penetration is still low, so growth in cardholders is ahead. Travel is the category where points are worth the most, and where mistakes (like irreversible transfers) cost the most.</p>
+  <div class="footer"><span>TrivCash</span><span>3</span></div>
+</section>
+
+<!-- 4. Solution -->
+<section class="slide">
+  <div class="eyebrow">The solution</div>
+  <h2>TrivCash: one place to decide which card, which offer, and cash or points</h2>
+  <div class="grid4" style="margin-top:60px">
+    <div class="card"><div class="num">1</div><h3 style="margin-top:22px">Best card for this purchase</h3><p class="muted">Enter amount, merchant and payment method. We apply each card's verified rules, caps, exclusions and live offers, then show the calculation.</p></div>
+    <div class="card"><div class="num">2</div><h3 style="margin-top:22px">Points &amp; miles wallet</h3><p class="muted">Card points, airline miles and hotel points tracked per programme, with expiry reminders. Never added together as if equal.</p></div>
+    <div class="card"><div class="num">3</div><h3 style="margin-top:22px">Cash or points for travel</h3><p class="muted">Implied value per point, taxes, transfer ratios, minimums, fees and shortfall, before you make an irreversible transfer.</p></div>
+    <div class="card"><div class="num">4</div><h3 style="margin-top:22px">Goals, offers, assistant</h3><p class="muted">Travel goals with progress, offers with the fine print, and an AI assistant grounded only in verified data.</p></div>
+  </div>
+  <div class="card" style="margin-top:40px;background:var(--ink);color:#fff;border:none">
+    <p class="quote">"We would rather say <span style="color:var(--brand2)">we don't know</span> than guess." Every result shows its sources, verification date, assumptions and missing data.</p>
+  </div>
+  <div class="footer"><span>TrivCash</span><span>4</span></div>
+</section>
+
+<!-- 5. Product: comparison -->
+<section class="slide canvas">
+  <div class="row grow" style="gap:80px;align-items:center">
+    <div style="flex:1">
+      <div class="eyebrow">Product · Best card for a purchase</div>
+      <h2 style="font-size:50px">An answer you can check, not a black box</h2>
+      <ul class="clean" style="margin-top:28px">
+        <li style="font-size:24px;margin:8px 0">Ranks the user's own cards by estimated benefit, with a line-by-line breakdown</li>
+        <li style="font-size:24px;margin:8px 0">Flags caps whose usage is unknown, unverified offers and stale rules</li>
+        <li style="font-size:24px;margin:8px 0">Says "tentative" for close calls, and "cannot determine" when data is missing</li>
+        <li style="font-size:24px;margin:8px 0">Links every rule and offer to the issuer's official terms</li>
+      </ul>
+      <div class="row" style="gap:10px;margin-top:24px;flex-wrap:wrap;zoom:.85">
+        <span class="pill p-ver">✓ Verified rule</span><span class="pill p-est">Estimate</span><span class="pill p-stale">May be outdated</span><span class="pill p-man">Entered by you</span><span class="pill p-sp">Sponsored</span>
+      </div>
+    </div>
+    <div class="shot" style="width:400px;height:860px;flex-shrink:0"><img src="assets/app-compare-result-mobile.png" style="width:400px"></div>
+    <div class="shot" style="width:640px;flex-shrink:0;align-self:center"><img src="assets/compare-top-card.png"></div>
+  </div>
+  <div class="footer"><span>TrivCash · Screens from the working product, with clearly labelled demo card data</span><span>5</span></div>
+</section>
+
+<!-- 6. Product: travel -->
+<section class="slide">
+  <div class="row grow" style="gap:70px;align-items:center">
+    <div style="width:640px">
+      <div class="eyebrow">Product · Travel</div>
+      <h2 style="font-size:54px">Know if points beat cash before you transfer</h2>
+      <ul class="clean" style="margin-top:36px">
+        <li>Cash price vs points + taxes + transfer fee</li>
+        <li>Implied value per point, and per card point after transfer</li>
+        <li>Transfer ratio, minimum, multiples, time and shortfall</li>
+        <li>Rewards forgone and the points' alternative value</li>
+        <li>Clear warning: transfers are usually irreversible</li>
+      </ul>
+    </div>
+    <div class="shot grow" style="height:850px"><img src="assets/app-travel-result-desktop.png"></div>
+  </div>
+  <div class="footer"><span>TrivCash</span><span>6</span></div>
+</section>
+
+<!-- 7. Trust engine -->
+<section class="slide canvas">
+  <div class="eyebrow">Our edge</div>
+  <h2 style="font-size:54px">A verified, versioned rewards-rules database</h2>
+  <div class="row" style="margin-top:40px;gap:50px;align-items:flex-start">
+    <div style="flex:1">
+      <div class="grid2">
+        <div class="card"><h3>Four-eyes publishing</h3><p class="muted" style="font-size:23px">Every rule is drafted from an official source, tested, then published by a second reviewer.</p></div>
+        <div class="card"><h3>Versioned with rollback</h3><p class="muted" style="font-size:23px">Each change is a new version with an audit trail. A bad rule can be rolled back in one click.</p></div>
+        <div class="card"><h3>Freshness built in</h3><p class="muted" style="font-size:23px">After 90 days rules show a warning. After 365 days the engine stops using them.</p></div>
+        <div class="card"><h3>Ranking is never for sale</h3><p class="muted" style="font-size:23px">Sponsored and affiliate placements are labelled and cannot change result order.</p></div>
+      </div>
+    </div>
+    <div style="width:760px;flex-shrink:0;display:flex;flex-direction:column;gap:24px">
+      <div class="shot"><img src="assets/admin-rule-crop.png"></div>
+      <div class="src" style="margin-top:0">Admin panel: published rule with source, verification date and built-in test calculator</div>
+    </div>
+  </div>
+  <p class="muted" style="margin-top:36px">Accurate, sourced data builds user trust, and over time it becomes a data asset that banks and fintechs could license.</p>
+  <div class="footer"><span>TrivCash</span><span>7</span></div>
+</section>
+
+<!-- 8. Built today -->
+<section class="slide dark">
+  <div class="bg-glow"></div>
+  <div style="position:relative">
+    <div class="eyebrow">Where we are</div>
+    <h2>The product is built. We are raising to launch and grow.</h2>
+  </div>
+  <div class="grid4" style="margin-top:60px;position:relative">
+    <div class="card"><div class="stat">4</div><div class="stat-label">surfaces on one backend: website, web app, admin panel, Android/iOS app</div></div>
+    <div class="card"><div class="stat">57</div><div class="stat-label">versioned API endpoints, OpenAPI documented</div></div>
+    <div class="card"><div class="stat">141</div><div class="stat-label">automated tests passing (122 backend on SQLite and PostgreSQL, 19 mobile)</div></div>
+    <div class="card"><div class="stat">0</div><div class="stat-label">card numbers, CVVs or OTPs collected. Users never need to share them</div></div>
+  </div>
+  <div class="grid2" style="margin-top:36px;position:relative">
+    <div class="card"><h3>Ready</h3><p style="color:rgba(255,255,255,.8)">Rewards engine, wallet, comparisons, travel planner, goals, offers, support, privacy controls (export, deletion), subscription plans, admin with MFA and audit log.</p></div>
+    <div class="card"><h3>Next to launch</h3><p style="color:rgba(255,255,255,.8)">Enter and verify the real card catalogue, connect payments (Razorpay) and the AI assistant, legal review, store submission.</p></div>
+  </div>
+  <p style="position:relative;margin-top:28px;color:rgba(255,255,255,.55);font-size:22px">Pre-launch: no users or revenue yet. All numbers on this slide describe the product, not traction.</p>
+  <div class="footer"><span>TrivCash</span><span>8</span></div>
+</section>
+
+<!-- 9. Market sizing -->
+<section class="slide">
+  <div class="eyebrow">Market opportunity</div>
+  <h2>Starting with 5.2 crore Indian cardholders</h2>
+  <div class="row" style="margin-top:60px;gap:70px;align-items:center">
+    <div style="position:relative;width:720px;height:720px;flex-shrink:0">
+      <div style="position:absolute;inset:0;border-radius:50%;background:#d4f2ea"></div>
+      <div style="position:absolute;left:130px;top:190px;width:530px;height:530px;border-radius:50%;background:#72cfba"></div>
+      <div style="position:absolute;left:290px;top:420px;width:300px;height:300px;border-radius:50%;background:var(--brand);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center"><b style="font-size:46px">8 lakh</b><span style="font-size:20px">SOM · year 3</span></div>
+      <div style="position:absolute;left:0;right:0;top:60px;text-align:center"><b style="font-size:46px">5.2 Cr</b><div style="font-size:20px">TAM · all cardholders</div></div>
+      <div style="position:absolute;left:130px;width:530px;top:240px;text-align:center"><b style="font-size:46px">~1.5 Cr</b><div style="font-size:20px">SAM · multi-card, digital, reward-aware</div></div>
+    </div>
+    <div style="flex:1">
+      <table>
+        <tr><th>Layer</th><th>Users</th><th>Basis</th></tr>
+        <tr><td><b>TAM</b></td><td>5.2 crore</td><td class="muted">Unique credit cardholders, March 2026 (TransUnion CIBIL)</td></tr>
+        <tr><td><b>SAM</b></td><td>~1.5 crore</td><td class="muted">Assumption: ~30% hold 2+ cards and actively use rewards or travel. To be validated with launch data</td></tr>
+        <tr class="hl"><td><b>SOM</b></td><td>8 lakh registered</td><td class="muted">Year-3 target in our plan: ~5% of SAM</td></tr>
+      </table>
+      <p class="muted" style="margin-top:30px">Expansion beyond the core: the ~20 crore credit-active Indians without a card yet, NRIs with Indian cards, and B2B licensing of the rules engine.</p>
+    </div>
+  </div>
+  <div class="footer"><span>TrivCash</span><span>9</span></div>
+</section>
+
+<!-- 10. Business model -->
+<section class="slide canvas">
+  <div class="eyebrow">Business model</div>
+  <h2>Three revenue streams, none of which bias our answers</h2>
+  <div class="grid3" style="margin-top:56px">
+    <div class="card"><span class="tag">Live at launch</span><h3 style="margin-top:20px">Freemium subscription</h3><p class="muted">Free plan for everyone. "Plus" adds higher limits, the AI assistant and advanced travel tools. Modelled at ₹999/year (final price to be set after testing).</p></div>
+    <div class="card"><span class="tag">Live at launch</span><h3 style="margin-top:20px">Card referrals</h3><p class="muted">Bank-paid commissions when users apply for a card through us. Always labelled, and they never change ranking. Modelled at ₹1,500 per approved card.</p></div>
+    <div class="card"><span class="tag">Year 2+</span><h3 style="margin-top:20px">Partner commissions</h3><p class="muted">Gift cards, travel bookings and loyalty partners, each added only with a licensed partner and disclosed to users.</p></div>
+  </div>
+  <div class="card" style="margin-top:36px;display:flex;gap:40px;align-items:center">
+    <div style="flex:1"><h3>Future: B2B rules engine API</h3><p class="muted">Banks, fintech apps and travel platforms can license our verified rules and comparison engine, white-labelled.</p></div>
+    <div style="flex:1"><h3>What we will not do</h3><p class="muted">Sell personal data, charge for ranking, or push people towards spending or credit they don't need.</p></div>
+  </div>
+  <div class="footer"><span>TrivCash</span><span>10</span></div>
+</section>
+
+<!-- 11. GTM -->
+<section class="slide">
+  <div class="eyebrow">Go-to-market</div>
+  <h2>Acquire through useful free tools, keep users through trust</h2>
+  <div class="grid2" style="margin-top:56px">
+    <div class="card">
+      <h3>Phase 1 · Months 0–6</h3>
+      <ul class="clean">
+        <li>SEO: free public calculator and pages for each card</li>
+        <li>Communities of travel and points enthusiasts</li>
+        <li>Creators and finance educators (paid deals always disclosed)</li>
+        <li>Referral programme inside the app</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Phase 2 · Months 6–18</h3>
+      <ul class="clean">
+        <li>Corporate employee-benefit partnerships</li>
+        <li>Festive-season and travel-season campaigns</li>
+        <li>Bank and loyalty-programme partnerships</li>
+        <li>Hindi and regional language versions</li>
+      </ul>
+    </div>
+  </div>
+  <div class="grid3" style="margin-top:32px">
+    <div class="card"><h3>Activation</h3><p class="muted">First useful answer in under 2 minutes: add 2 cards, compare one purchase.</p></div>
+    <div class="card"><h3>Retention</h3><p class="muted">Expiry reminders, goal progress and offer alerts bring users back.</p></div>
+    <div class="card"><h3>Conversion</h3><p class="muted">Upgrade prompts at real value moments, e.g. planning a trip or reaching plan limits.</p></div>
+  </div>
+  <div class="footer"><span>TrivCash</span><span>11</span></div>
+</section>
+
+<!-- 12. Competition -->
+<section class="slide canvas">
+  <div class="eyebrow">Competitive landscape</div>
+  <h2>A growing category. We compete on accuracy and transparency.</h2>
+  <table style="margin-top:44px;background:#fff;border-radius:20px;overflow:hidden">
+    <tr><th>Player type</th><th>Examples</th><th>Primary focus</th><th>How TrivCash differs</th></tr>
+    <tr><td><b>Rewards optimisation apps</b></td><td>SaveSage, RewardStock</td><td class="muted">Card and travel rewards guidance. SaveSage raised a $1M pre-seed (Oct 2025) and a deal on Shark Tank India S5</td><td>Calculation shown line by line, verification dates, "cannot determine" instead of guesses</td></tr>
+    <tr><td><b>Bill-payment and rewards apps</b></td><td>CRED and similar</td><td class="muted">Card bill payments with their own rewards ecosystem</td><td>Neutral advice across cards and programmes. We don't need card bills or card data</td></tr>
+    <tr><td><b>Card marketplaces</b></td><td>Comparison and loan portals</td><td class="muted">Card applications, paid by issuers</td><td>Helps with cards users already hold. Ranking independent of payouts</td></tr>
+    <tr><td><b>Blogs and communities</b></td><td>Forums, creators</td><td class="muted">Tips and reviews, often outdated</td><td>Personalised, structured and kept fresh by a review workflow</td></tr>
+  </table>
+  <p class="muted" style="margin-top:30px">Competitor details come from public news reports (Entrackr, Indian Startup News, 2025–26) and our own reading of their public positioning.</p>
+  <div class="footer"><span>TrivCash</span><span>12</span></div>
+</section>
+
+<!-- 13. Moat -->
+<section class="slide">
+  <div class="eyebrow">Defensibility</div>
+  <h2>Why this gets harder to copy over time</h2>
+  <div class="grid2" style="margin-top:56px">
+    <div class="card"><div class="row" style="gap:24px"><div class="num">1</div><div><h3>Verified data asset</h3><p class="muted">A sourced, versioned history of every card rule. It compounds with every card added and every review.</p></div></div></div>
+    <div class="card"><div class="row" style="gap:24px"><div class="num">2</div><div><h3>Trust as a brand</h3><p class="muted">Labelled estimates, disclosed partnerships and no card data. Trust is slow to build and hard for biased players to fake.</p></div></div></div>
+    <div class="card"><div class="row" style="gap:24px"><div class="num">3</div><div><h3>Deterministic engine</h3><p class="muted">One tested engine powers web, mobile and future B2B. The same input always gives the same, explainable output.</p></div></div></div>
+    <div class="card"><div class="row" style="gap:24px"><div class="num">4</div><div><h3>Compliance-first architecture</h3><p class="muted">Privacy controls, audit logs, admin MFA and consent records from day one, ready for bank and partner security reviews.</p></div></div></div>
+  </div>
+  <div class="footer"><span>TrivCash</span><span>13</span></div>
+</section>
+
+<!-- 14. Roadmap -->
+<section class="slide canvas">
+  <div class="eyebrow">Roadmap</div>
+  <h2>From launch to platform in 24 months</h2>
+  <div class="grid4" style="margin-top:60px">
+    <div class="card" style="border-top:8px solid var(--brand)"><h3>Q1 · Launch</h3><ul class="clean"><li>Top ~50 Indian cards verified</li><li>Web + Android public launch</li><li>Payments live</li><li>Legal review complete</li></ul></div>
+    <div class="card" style="border-top:8px solid var(--brand2)"><h3>Q2–Q3 · Grow</h3><ul class="clean"><li>iOS launch</li><li>AI assistant live</li><li>Push reminders</li><li>150+ cards, Hindi</li></ul></div>
+    <div class="card" style="border-top:8px solid var(--accent)"><h3>Q4–Q6 · Partner</h3><ul class="clean"><li>Bank and loyalty partners</li><li>Gift cards via licensed partner</li><li>Licensed fare and award data</li></ul></div>
+    <div class="card" style="border-top:8px solid var(--ink)"><h3>Q7–Q8 · Platform</h3><ul class="clean"><li>Consented balance sync</li><li>B2B rules-engine API</li><li>Series A readiness</li></ul></div>
+  </div>
+  <p class="muted" style="margin-top:36px">Partner-dependent items (live fares, award seats, balance sync) need commercial agreements and are planned, not promised.</p>
+  <div class="footer"><span>TrivCash</span><span>14</span></div>
+</section>
+
+<!-- 15. Financials -->
+<section class="slide">
+  <div class="eyebrow">Financial plan · Illustrative</div>
+  <h2>Revenue grows from a subscription and referral base</h2>
+  <table style="margin-top:40px">
+    <tr><th></th><th class="r">Year 1</th><th class="r">Year 2</th><th class="r">Year 3</th></tr>
+    <tr><td>Registered users (year end)</td><td class="r">50,000</td><td class="r">2,50,000</td><td class="r">8,00,000</td></tr>
+    <tr><td>Paid subscribers (year end)</td><td class="r">1,250</td><td class="r">8,750</td><td class="r">36,000</td></tr>
+    <tr><td>Subscription revenue</td><td class="r">₹0.06 Cr</td><td class="r">₹0.50 Cr</td><td class="r">₹2.24 Cr</td></tr>
+    <tr><td>Card referral revenue</td><td class="r">₹0.02 Cr</td><td class="r">₹0.23 Cr</td><td class="r">₹0.94 Cr</td></tr>
+    <tr><td>Partner commissions</td><td class="r">—</td><td class="r">₹0.10 Cr</td><td class="r">₹0.60 Cr</td></tr>
+    <tr class="hl"><td><b>Total revenue</b></td><td class="r"><b>₹0.08 Cr</b></td><td class="r"><b>₹0.82 Cr</b></td><td class="r"><b>₹3.78 Cr</b></td></tr>
+    <tr><td>Operating costs (team, marketing, infra, legal)</td><td class="r">₹1.24 Cr</td><td class="r">₹2.52 Cr</td><td class="r">₹4.62 Cr</td></tr>
+    <tr><td><b>Net</b></td><td class="r" style="color:var(--red)">−₹1.16 Cr</td><td class="r" style="color:var(--red)">−₹1.70 Cr</td><td class="r" style="color:var(--red)">−₹0.84 Cr</td></tr>
+  </table>
+  <p class="src" style="font-size:19px;margin-top:22px">Assumptions: paid conversion 2.5% → 3.5% → 4.5%; ₹999/year; 0.5–1.2% of users take a referred card per year at ₹1,500; partner revenue only after agreements. Not a forecast. Full model: pitch/model.py.</p>
+  <div class="footer"><span>TrivCash</span><span>15</span></div>
+</section>
+
+<!-- 16. Team -->
+<section class="slide canvas">
+  <div class="eyebrow">Team</div>
+  <h2>The people building TrivCash</h2>
+  <div class="grid3" style="margin-top:60px">
+    <div class="card"><div style="width:120px;height:120px;border-radius:50%;background:#d4f2ea;margin-bottom:24px"></div><div class="placeholder">[Founder &amp; CEO name]<br>[Background: product / fintech / travel]<br>[Previous companies, achievements]</div></div>
+    <div class="card"><div style="width:120px;height:120px;border-radius:50%;background:#d4f2ea;margin-bottom:24px"></div><div class="placeholder">[Co-founder / CTO name]<br>[Engineering background]<br>[Relevant experience]</div></div>
+    <div class="card"><div style="width:120px;height:120px;border-radius:50%;background:#d4f2ea;margin-bottom:24px"></div><div class="placeholder">[Advisors]<br>[Banking, payments, travel loyalty]<br>[Legal / compliance]</div></div>
+  </div>
+  <h3 style="margin-top:44px">Key hires with this round</h3>
+  <p class="muted">Rewards data analysts (2), mobile engineer, growth lead, part-time compliance counsel.</p>
+  <div class="footer"><span>TrivCash</span><span>16</span></div>
+</section>
+
+<!-- 17. Risks -->
+<section class="slide">
+  <div class="eyebrow">Risks and how we handle them</div>
+  <h2>We have planned for what could go wrong</h2>
+  <table style="margin-top:44px">
+    <tr><th style="width:30%">Risk</th><th>Mitigation</th></tr>
+    <tr><td><b>Banks devalue rewards</b></td><td class="muted">Devaluations make guidance more valuable. Our freshness workflow updates rules quickly, and travel and offers diversify value beyond points.</td></tr>
+    <tr><td><b>Data accuracy</b></td><td class="muted">Official sources, two-person review, version rollback, automatic staleness blocking, and "cannot determine" instead of guessing.</td></tr>
+    <tr><td><b>Regulation and privacy</b></td><td class="muted">We collect no card data. Built for India's Digital Personal Data Protection Act from day one: consent records, data export and deletion. Lawyer review is in the plan.</td></tr>
+    <tr><td><b>Dependence on partners</b></td><td class="muted">The core product works with no partners at all. Partnerships are upside, not prerequisites.</td></tr>
+    <tr><td><b>Well-funded competitors</b></td><td class="muted">We differentiate on trust and transparency, ship fast on an already-built product, and keep the burn low.</td></tr>
+  </table>
+  <div class="footer"><span>TrivCash</span><span>17</span></div>
+</section>
+
+<!-- 18. The ask -->
+<section class="slide dark">
+  <div class="bg-glow"></div>
+  <div style="position:relative">
+    <div class="eyebrow">The ask</div>
+    <h2>Raising ₹2.5–3 crore seed to launch and reach 2.5 lakh users</h2>
+    <p class="lead">This funds 18 months of runway. Our plan's net burn over that period is about ₹2 crore, plus a buffer.</p>
+  </div>
+  <div class="row" style="margin-top:60px;gap:60px;position:relative">
+    <div style="flex:1.2">
+      <h3>Use of funds</h3>
+      <div style="margin-top:26px">
+        <div class="row" style="align-items:center;gap:24px;margin:20px 0"><div style="width:280px;font-size:24px">Team</div><div class="bar" style="width:540px"></div><b style="font-size:24px">55%</b></div>
+        <div class="row" style="align-items:center;gap:24px;margin:20px 0"><div style="width:280px;font-size:24px">Growth &amp; marketing</div><div class="bar" style="width:245px;background:var(--brand2)"></div><b style="font-size:24px">25%</b></div>
+        <div class="row" style="align-items:center;gap:24px;margin:20px 0"><div style="width:280px;font-size:24px">Infra &amp; data</div><div class="bar" style="width:100px;background:var(--accent)"></div><b style="font-size:24px">10%</b></div>
+        <div class="row" style="align-items:center;gap:24px;margin:20px 0"><div style="width:280px;font-size:24px">Legal &amp; compliance</div><div class="bar" style="width:100px;background:#94a3b8"></div><b style="font-size:24px">10%</b></div>
+      </div>
+    </div>
+    <div style="flex:1">
+      <h3>Milestones this round unlocks</h3>
+      <ul class="clean" style="margin-top:16px">
+        <li style="color:rgba(255,255,255,.85)">Public launch on web, Android and iOS</li>
+        <li style="color:rgba(255,255,255,.85)">150+ verified cards</li>
+        <li style="color:rgba(255,255,255,.85)">2.5 lakh registered users, ~8,750 paid</li>
+        <li style="color:rgba(255,255,255,.85)">First bank or loyalty partnership</li>
+        <li style="color:rgba(255,255,255,.85)">Data to raise a Series A</li>
+      </ul>
+    </div>
+  </div>
+  <div class="placeholder" style="position:relative;margin-top:30px">[Confirm round size, instrument (SAFE / CCPS / equity) and valuation before sending]</div>
+  <div class="footer"><span>TrivCash</span><span>18</span></div>
+</section>
+
+<!-- 19. Closing -->
+<section class="slide dark">
+  <div class="bg-glow"></div>
+  <div class="grow" style="display:flex;flex-direction:column;justify-content:center;position:relative">
+    <div class="logo"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#13304a"/><path d="M9 25.5c6-10.5 16-13.5 22-12" fill="none" stroke="#3cb39b" stroke-width="3" stroke-linecap="round"/><circle cx="31" cy="13.5" r="3" fill="#f0b43c"/><path d="M12 29.5h16" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M20 19.5v10" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><span>Triv<b>Cash</b></span></div>
+    <h1 style="margin-top:50px;max-width:1500px">Helping India use the cards it already has, honestly.</h1>
+    <p class="lead">Thank you. We would love to show you a live demo.</p>
+    <div class="placeholder" style="margin-top:50px;max-width:900px">[Founder name] · [email] · [phone] · trivcash.com</div>
+  </div>
+</section>
+
+<!-- 20. Sources -->
+<section class="slide">
+  <div class="eyebrow">Appendix</div>
+  <h2 style="font-size:50px">Sources</h2>
+  <ul class="clean" style="margin-top:30px;columns:2;column-gap:60px">
+    <li style="font-size:20px">RBI card data as reported by GrabOn, "Credit Card Statistics India 2026": 12.16 Cr cards (June 2026); ₹23.62 lakh crore spend FY 2025-26</li>
+    <li style="font-size:20px">RBI data via Livemint and ET BFSI (Nov 2026): ₹2.45 lakh crore card spend, October 2026</li>
+    <li style="font-size:20px">TransUnion CIBIL, "Beyond the Swipe" (2026), and reports in The Hindu / Mint: 5.2 Cr cardholders; 25 Cr credit-active; 10.7 Cr active cards (March 2026)</li>
+    <li style="font-size:20px">Ministry of Tourism, Annual Tourism Snapshot, via NDTV (2026): 3.27 Cr outbound trips in 2025</li>
+    <li style="font-size:20px">DGCA via Economic Times (2026): 16.69 Cr domestic passengers in 2025; 78.7 M international passengers in FY 2025-26</li>
+    <li style="font-size:20px">News18 (April 2025): survey finding that 50% of card users let points expire</li>
+    <li style="font-size:20px">Indian Express (May 2026): IDFC First Bank caps reward-point validity on some cards</li>
+    <li style="font-size:20px">Entrackr / Indian Startup News (Oct 2025, Jan 2026): SaveSage $1M pre-seed; Shark Tank India S5 deal</li>
+    <li style="font-size:20px">SAM, SOM, prices, conversion rates and all financial figures are TrivCash assumptions (see pitch/model.py)</li>
+    <li style="font-size:20px">Product screenshots use fictional demo data, labelled "demo" in the product</li>
+  </ul>
+  <div class="footer"><span>TrivCash</span><span>20</span></div>
+</section>
+
+</body>
+</html>
