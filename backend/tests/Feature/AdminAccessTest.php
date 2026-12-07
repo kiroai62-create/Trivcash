@@ -91,7 +91,7 @@ class AdminAccessTest extends TestCase
         $this->actingAsAdmin('super_admin', reauthed: false);
         $this->post('/admin/r/plans', ['code' => 'gold', 'name' => 'Gold', 'interval' => 'month'])->assertRedirect(route('admin.reauth'));
         $this->assertDatabaseMissing('plans', ['code' => 'gold']);
-        $this->put('/admin/flags/1', ['enabled' => 1])->assertRedirect(route('admin.reauth'));
+        $this->put('/admin/flags/'.\App\Models\FeatureFlag::firstOrFail()->id, ['enabled' => 1])->assertRedirect(route('admin.reauth'));
     }
 
     public function test_plan_cannot_be_opened_for_purchase_without_price_and_tax(): void

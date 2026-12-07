@@ -1,0 +1,27 @@
+name: Dart format (manual)
+
+# Formats the Flutter code with the CI toolchain and commits the result.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  format:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - working-directory: mobile
+        run: |
+          flutter pub get
+          dart format lib test
+      - run: |
+          git config user.name "trivcash-format"
+          git config user.email "actions@users.noreply.github.com"
+          git add mobile
+          git commit -m "style(mobile): dart format" || echo "already formatted"
+          git push origin HEAD:main
