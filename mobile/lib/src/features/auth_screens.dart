@@ -419,8 +419,9 @@ class VerifyEmailScreen extends ConsumerWidget {
             onPressed: () async {
               try {
                 await ref.read(apiProvider).post('auth/email/resend');
-                if (context.mounted)
+                if (context.mounted) {
                   showSnack(context, 'Verification email sent.');
+                }
               } catch (e) {
                 if (context.mounted) showSnack(context, describeError(e));
               }

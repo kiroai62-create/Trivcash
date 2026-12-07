@@ -165,11 +165,12 @@ class _AddCardScreenState extends ConsumerState<AddCardScreen> {
         context.pop();
       }
     } catch (e) {
-      if (mounted)
+      if (mounted) {
         showSnack(
           context,
           asApiException(e)?.fieldError('nickname') ?? describeError(e),
         );
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }

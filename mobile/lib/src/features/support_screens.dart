@@ -223,12 +223,13 @@ class _TicketScreenState extends ConsumerState<TicketScreen> {
                     _reply.clear();
                     ref.invalidate(ticketProvider(widget.reference));
                   } catch (e) {
-                    if (context.mounted)
+                    if (context.mounted) {
                       showSnack(
                         context,
                         asApiException(e)?.fieldError('body') ??
                             describeError(e),
                       );
+                    }
                   }
                 },
                 child: const Text('Send reply'),

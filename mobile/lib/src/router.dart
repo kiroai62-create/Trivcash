@@ -33,15 +33,18 @@ final routerProvider = Provider<GoRouter>((ref) {
     redirect: (context, state) {
       final session = ref.read(sessionProvider);
       final loc = state.uri.path;
-      if (session.isLoading && !session.hasValue)
+      if (session.isLoading && !session.hasValue) {
         return loc == '/splash' ? null : '/splash';
+      }
       final s = session.value;
       final public = {'/login', '/register', '/forgot'};
-      if (s == null || !s.signedIn)
+      if (s == null || !s.signedIn) {
         return public.contains(loc) ? null : '/login';
+      }
       if (!s.user!.emailVerified) return loc == '/verify' ? null : '/verify';
-      if (public.contains(loc) || loc == '/splash' || loc == '/verify')
+      if (public.contains(loc) || loc == '/splash' || loc == '/verify') {
         return '/home';
+      }
       return null;
     },
     errorBuilder: (context, state) => Scaffold(

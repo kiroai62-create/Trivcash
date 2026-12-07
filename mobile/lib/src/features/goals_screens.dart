@@ -195,8 +195,9 @@ class _GoalFormScreenState extends ConsumerState<GoalFormScreen> {
                         ref.invalidate(dashboardProvider);
                         if (context.mounted) context.pop();
                       } catch (e) {
-                        if (context.mounted)
+                        if (context.mounted) {
                           showSnack(context, describeError(e));
+                        }
                       } finally {
                         if (mounted) setState(() => _busy = false);
                       }
